@@ -51,7 +51,16 @@ internal static class ToolOperations
             }
             """),
         new("Startup inventory", "Startup entry names, locations, and commands",
-            "Get-CimInstance Win32_StartupCommand | Select-Object Name, Location, Command | Format-List | Out-String -Width 160")
+            "Get-CimInstance Win32_StartupCommand | Select-Object Name, Location, Command | Format-List | Out-String -Width 160"),
+        new("Hardware inventory", "Graphics adapters, driver versions and BIOS", "Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | Format-Table -AutoSize | Out-String; Get-CimInstance Win32_BIOS | Select-Object Manufacturer,SMBIOSBIOSVersion | Format-List | Out-String"),
+        new("Process inventory", "Top processes by working set", "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 20 Name,Id,CPU,WorkingSet64 | Format-Table -AutoSize | Out-String"),
+        new("Network adapters", "Adapter status and link speed", "Get-NetAdapter | Select-Object Name,Status,LinkSpeed | Format-Table -AutoSize | Out-String"),
+        new("Driver inventory", "Installed device drivers and signature status", "Get-CimInstance Win32_PnPSignedDriver | Select-Object DeviceName,DriverVersion,IsSigned | Format-Table -AutoSize | Out-String -Width 180"),
+        new("Windows updates history", "Installed Windows hotfix inventory", "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 30 HotFixID,Description,InstalledOn | Format-Table -AutoSize | Out-String"),
+        new("Backup readiness", "Local system restore points (where supported)", "Get-ComputerRestorePoint | Select-Object SequenceNumber,Description,CreationTime | Format-Table -AutoSize | Out-String"),
+        new("SDK inventory", "Discover installed developer commands without executing them", "Get-Command dotnet,git,adb,java,node,python,go,cmake -ErrorAction SilentlyContinue | Select-Object Name,Version,Source | Format-Table -AutoSize | Out-String -Width 180"),
+        new("Services inventory", "Windows service state and startup configuration", "Get-CimInstance Win32_Service | Select-Object Name,State,StartMode | Format-Table -AutoSize | Out-String"),
+        new("Storage volumes", "Volume filesystem, health and capacity", "Get-Volume | Select-Object DriveLetter,FileSystem,HealthStatus,Size,SizeRemaining | Format-Table -AutoSize | Out-String")
     ];
 
     internal static readonly Diagnostic[] SecurityChecks =
