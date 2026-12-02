@@ -1,6 +1,8 @@
 # Veltrivon Windows preview
 
-This preview adds a workstation overview, read-only checks for Defender, Firewall, BitLocker, and Secure Boot, and a WinGet view for installed software and available updates. **Test selected** verifies tool installations and checks versions for supported command-line tools. The developer profile adds Neovim, fzf, uv, fd, bat, and Bun.
+This preview expands desktop read-only diagnostics with hardware, process, network adapter, signed driver, Windows hotfix, restore point, SDK, service and storage volume inventories. The security checks and CLI from the merged security diagnostics MVP are included in the source; the desktop bundle includes the desktop checks. Some probes require elevation or supported Windows components. No repair or cleanup is performed by these new checks.
+
+The previous preview adds a workstation overview, read-only checks for Defender, Firewall, BitLocker, and Secure Boot, and a WinGet view for installed software and available updates. **Test selected** verifies tool installations and checks versions for supported command-line tools. The developer profile adds Neovim, fzf, uv, fd, bat, and Bun.
 
 | Download | Contents |
 | --- | --- |
